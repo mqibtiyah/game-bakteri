@@ -1,0 +1,2107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bakteri Quest: Lab & Tantangan MA Kelas X</title>
+  <style>
+    :root {
+      --bg-dark: #07191f;
+      --bg-panel: #0e2a33;
+      --bg-card: #123642;
+      --bg-card-hover: #174656;
+      --emerald: #10b981;
+      --emerald-light: #34d399;
+      --teal: #14b8a6;
+      --cyan: #22d3ee;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --purple: #a855f7;
+      --text-main: #f0fdfa;
+      --text-muted: #94c2c7;
+      --border: rgba(45, 212, 191, 0.22);
+      --shadow: 0 18px 40px rgba(0, 0, 0, 0.38);
+      --radius: 18px;
+      --radius-sm: 12px;
+      --font-main: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background:
+        radial-gradient(circle at 12% 18%, rgba(16, 185, 129, 0.16), transparent 38%),
+        radial-gradient(circle at 88% 82%, rgba(20, 184, 166, 0.16), transparent 40%),
+        linear-gradient(145deg, #051318 0%, #092028 50%, #06181f 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* Decorative floating lab bubbles */
+    .bg-bubbles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .bubble {
+      position: absolute;
+      bottom: -80px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(52, 211, 153, 0.28), rgba(20, 184, 166, 0.05));
+      border: 1px solid rgba(94, 234, 212, 0.16);
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 0; }
+      15% { opacity: 0.55; }
+      85% { opacity: 0.35; }
+      100% { transform: translateY(-115vh) scale(1.15); opacity: 0; }
+    }
+
+    /* Main Container */
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      background: rgba(14, 42, 51, 0.78);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 18px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--emerald), var(--teal));
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      color: var(--text-main);
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--emerald-light);
+      font-weight: 600;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      color: #a7f3d0;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    /* Buttons */
+    .btn {
+      appearance: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+      color: var(--text-main);
+      text-decoration: none;
+      user-select: none;
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--emerald), #0d9488);
+      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.32);
+      border: 1px solid rgba(110, 231, 183, 0.35);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, var(--emerald-light), var(--teal));
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(16, 185, 129, 0.42);
+    }
+
+    .btn-secondary {
+      background: rgba(23, 70, 86, 0.85);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(28, 86, 106, 0.95);
+      border-color: rgba(45, 212, 191, 0.5);
+      transform: translateY(-1px);
+    }
+
+    .btn-amber {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.3);
+      border: 1px solid rgba(253, 230, 138, 0.35);
+    }
+
+    .btn-amber:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+    }
+
+    .btn-icon {
+      padding: 8px 12px;
+      font-size: 0.85rem;
+    }
+
+    /* Screens */
+    .screen {
+      display: none;
+      animation: fadeSlideIn 0.35s ease;
+      flex: 1;
+      flex-direction: column;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Menu Hero */
+    .hero-panel {
+      background: linear-gradient(135deg, rgba(14, 42, 51, 0.92), rgba(10, 31, 39, 0.92));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px 26px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 24px;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(20, 184, 166, 0.16);
+      border: 1px solid rgba(45, 212, 191, 0.35);
+      color: var(--cyan);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .hero-title {
+      font-size: clamp(1.7rem, 3.2vw, 2.5rem);
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 12px;
+      background: linear-gradient(90deg, #f0fdfa, #6ee7b7, #5eead4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-desc {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .hero-visual {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.18), transparent 68%);
+      border-radius: 20px;
+      padding: 12px;
+    }
+
+    .hero-visual svg {
+      width: 100%;
+      max-width: 240px;
+      height: auto;
+      animation: gentleFloat 4s ease-in-out infinite;
+      filter: drop-shadow(0 12px 24px rgba(16, 185, 129, 0.25));
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(2deg); }
+    }
+
+    /* Level Cards Grid */
+    .section-heading {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #ccfbf1;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .levels-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .level-card {
+      background: rgba(18, 54, 66, 0.85);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .level-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--emerald), var(--cyan));
+    }
+
+    .level-card.l2::before {
+      background: linear-gradient(90deg, #a855f7, #ec4899);
+    }
+
+    .level-card.l3::before {
+      background: linear-gradient(90deg, #f59e0b, #10b981);
+    }
+
+    .level-card:hover {
+      transform: translateY(-4px);
+      background: rgba(23, 70, 86, 0.96);
+      border-color: rgba(94, 234, 212, 0.55);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.28);
+    }
+
+    .level-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.16);
+      color: var(--emerald-light);
+      display: inline-block;
+      margin-bottom: 10px;
+    }
+
+    .level-card.l2 .level-badge {
+      background: rgba(168, 85, 247, 0.18);
+      color: #d8b4fe;
+    }
+
+    .level-card.l3 .level-badge {
+      background: rgba(245, 158, 11, 0.18);
+      color: #fcd34d;
+    }
+
+    .level-card h3 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+
+    .level-card p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* HUD Bar */
+    .hud {
+      background: rgba(14, 42, 51, 0.9);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .hud-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .hud-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .hud-label {
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .hearts {
+      display: inline-flex;
+      gap: 4px;
+      font-size: 1.15rem;
+    }
+
+    .heart-lost {
+      filter: grayscale(1);
+      opacity: 0.35;
+    }
+
+    .combo-pill {
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #fde68a;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      animation: popIn 0.25s ease;
+    }
+
+    .timer-pill {
+      background: rgba(34, 211, 238, 0.14);
+      border: 1px solid rgba(34, 211, 238, 0.4);
+      color: #a5f3fc;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      min-width: 78px;
+      text-align: center;
+    }
+
+    .timer-pill.danger {
+      background: rgba(244, 63, 94, 0.2);
+      border-color: rgba(244, 63, 94, 0.55);
+      color: #fecdd3;
+      animation: pulseDanger 0.7s infinite;
+    }
+
+    @keyframes pulseDanger {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    /* Progress bar */
+    .progress-wrap {
+      width: 100%;
+      height: 10px;
+      background: rgba(7, 25, 31, 0.75);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(45, 212, 191, 0.18);
+      margin-bottom: 16px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--emerald), var(--cyan));
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    /* Question Panel (Level 1 & 2) */
+    .game-panel {
+      background: rgba(14, 42, 51, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .q-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.18);
+      color: var(--emerald-light);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+    }
+
+    .q-tag.gram {
+      background: rgba(168, 85, 247, 0.18);
+      color: #d8b4fe;
+      border-color: rgba(192, 132, 252, 0.35);
+    }
+
+    .q-body {
+      display: grid;
+      grid-template-columns: minmax(220px, 0.9fr) 1.3fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .visual-stage {
+      background: radial-gradient(circle at center, rgba(20, 184, 166, 0.18), rgba(7, 25, 31, 0.7));
+      border: 1px solid rgba(45, 212, 191, 0.25);
+      border-radius: 18px;
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      position: relative;
+    }
+
+    .visual-stage svg {
+      width: 100%;
+      max-width: 240px;
+      height: auto;
+    }
+
+    .visual-caption {
+      margin-top: 8px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .question-text {
+      font-size: clamp(1.08rem, 2vw, 1.32rem);
+      font-weight: 800;
+      line-height: 1.45;
+      color: var(--text-main);
+      margin-bottom: 16px;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .opt-btn {
+      background: rgba(18, 54, 66, 0.9);
+      border: 2px solid rgba(45, 212, 191, 0.22);
+      border-radius: 14px;
+      padding: 14px 16px;
+      text-align: left;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.93rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      background: rgba(25, 76, 94, 0.95);
+      border-color: var(--teal);
+      transform: translateY(-2px);
+    }
+
+    .opt-btn:disabled {
+      cursor: default;
+      opacity: 0.85;
+    }
+
+    .opt-key {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(7, 25, 31, 0.6);
+      border: 1px solid rgba(94, 234, 212, 0.3);
+      display: grid;
+      place-items: center;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--emerald-light);
+      flex-shrink: 0;
+    }
+
+    .opt-btn.correct {
+      background: rgba(16, 185, 129, 0.26) !important;
+      border-color: var(--emerald-light) !important;
+      animation: popIn 0.28s ease;
+    }
+
+    .opt-btn.wrong {
+      background: rgba(244, 63, 94, 0.25) !important;
+      border-color: var(--rose) !important;
+      animation: shake 0.35s ease;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.95); }
+      60% { transform: scale(1.03); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+
+    /* Explanation Box */
+    .feedback-box {
+      display: none;
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      animation: fadeSlideIn 0.25s ease;
+    }
+
+    .feedback-box.show {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .feedback-box.ok {
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: #d1fae5;
+    }
+
+    .feedback-box.bad {
+      background: rgba(244, 63, 94, 0.16);
+      border: 1px solid rgba(251, 113, 133, 0.45);
+      color: #ffe4e6;
+    }
+
+    .feedback-content {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .feedback-title {
+      font-weight: 800;
+      font-size: 0.96rem;
+      margin-bottom: 4px;
+    }
+
+    /* Level 3: Hero vs Pathogen Arena */
+    .arena-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .arena-instructions {
+      background: rgba(14, 42, 51, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 0.9rem;
+      color: #ccfbf1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .arena-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .specimen-card {
+      background: linear-gradient(160deg, rgba(18, 54, 66, 0.95), rgba(10, 32, 40, 0.95));
+      border: 2px solid rgba(45, 212, 191, 0.28);
+      border-radius: 18px;
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+      transition: transform 0.18s ease, border-color 0.2s ease, opacity 0.25s ease;
+    }
+
+    .specimen-card:hover {
+      border-color: var(--cyan);
+      transform: translateY(-2px);
+    }
+
+    .specimen-name {
+      font-style: italic;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--text-main);
+    }
+
+    .specimen-hint {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+      min-height: 36px;
+    }
+
+    .specimen-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .btn-sort-good {
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px solid rgba(52, 211, 153, 0.55);
+      color: #a7f3d0;
+      font-size: 0.78rem;
+      padding: 9px 6px;
+      border-radius: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-sort-good:hover {
+      background: var(--emerald);
+      color: #052e16;
+    }
+
+    .btn-sort-bad {
+      background: rgba(244, 63, 94, 0.2);
+      border: 1px solid rgba(251, 113, 133, 0.55);
+      color: #fecdd3;
+      font-size: 0.78rem;
+      padding: 9px 6px;
+      border-radius: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-sort-bad:hover {
+      background: var(--rose);
+      color: #fff;
+    }
+
+    .specimen-card.resolved-ok {
+      border-color: var(--emerald-light);
+      background: rgba(16, 185, 129, 0.16);
+      animation: popIn 0.25s ease;
+    }
+
+    .specimen-card.resolved-bad {
+      border-color: var(--rose);
+      background: rgba(244, 63, 94, 0.16);
+      animation: shake 0.35s ease;
+    }
+
+    .specimen-result-tag {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 6px 10px;
+      border-radius: 8px;
+      width: 100%;
+    }
+
+    /* Result Screen */
+    .result-card {
+      background: linear-gradient(145deg, rgba(14, 42, 51, 0.95), rgba(9, 29, 36, 0.95));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 32px 24px;
+      max-width: 640px;
+      width: 100%;
+      margin: 20px auto;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .result-trophy {
+      font-size: 3.6rem;
+      margin-bottom: 10px;
+      display: inline-block;
+      animation: gentleFloat 2.8s ease-in-out infinite;
+    }
+
+    .result-rank {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      color: var(--emerald-light);
+      font-size: 0.9rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .result-title {
+      font-size: 1.8rem;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+
+    .result-subtitle {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .stat-box {
+      background: rgba(7, 25, 31, 0.65);
+      border: 1px solid rgba(45, 212, 191, 0.2);
+      border-radius: 14px;
+      padding: 14px 10px;
+    }
+
+    .stat-val {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--emerald-light);
+    }
+
+    .stat-lbl {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      font-weight: 600;
+    }
+
+    /* Modal Ringkasan Materi */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 12, 16, 0.8);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+      animation: fadeSlideIn 0.22s ease;
+    }
+
+    .modal-box {
+      background: #0c2630;
+      border: 1px solid rgba(45, 212, 191, 0.35);
+      border-radius: 22px;
+      max-width: 820px;
+      width: 100%;
+      max-height: 86vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(7, 25, 31, 0.6);
+    }
+
+    .modal-header h2 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #a7f3d0;
+    }
+
+    .modal-tabs {
+      display: flex;
+      gap: 8px;
+      padding: 12px 20px 0;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: rgba(18, 54, 66, 0.7);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: rgba(16, 185, 129, 0.22);
+      border-color: var(--emerald-light);
+      color: var(--text-main);
+    }
+
+    .modal-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: #e6fffa;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .summary-card {
+      background: rgba(18, 54, 66, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .summary-card h4 {
+      color: var(--emerald-light);
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+
+    .summary-card ul {
+      padding-left: 18px;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+    }
+
+    .summary-card li {
+      margin-bottom: 4px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 14px;
+      font-size: 0.78rem;
+      color: rgba(148, 194, 199, 0.7);
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Responsive */
+    @media (max-width: 820px) {
+      .hero-panel {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .hero-cta {
+        justify-content: center;
+      }
+      .levels-grid {
+        grid-template-columns: 1fr;
+      }
+      .q-body {
+        grid-template-columns: 1fr;
+      }
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+      .arena-grid {
+        grid-template-columns: 1fr;
+      }
+      .summary-grid {
+        grid-template-columns: 1fr;
+      }
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-bubbles" id="bgBubbles"></div>
+
+  <div class="app-shell">
+    <!-- Top Navigation Bar -->
+    <header class="topbar">
+      <div class="brand" onclick="goHome()" title="Kembali ke Menu Utama">
+        <div class="brand-icon">
+          <svg width="26" height="26" viewBox="0 0 64 64" fill="none">
+            <rect x="18" y="14" width="28" height="36" rx="14" fill="#ffffff" fill-opacity="0.92"/>
+            <circle cx="28" cy="28" r="3" fill="#0d9488"/>
+            <circle cx="37" cy="36" r="2.5" fill="#10b981"/>
+            <path d="M18 30C10 30 8 22 4 22" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+            <path d="M46 34C54 34 56 42 60 42" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>Bakteri Quest</h1>
+          <span>Lab &amp; Tantangan MA Kelas X</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="pill-badge" title="Skor Tertinggi Tersimpan">
+          🏆 Skor Terbaik: <span id="highScoreDisplay">0</span>
+        </div>
+        <button class="btn btn-secondary btn-icon" onclick="openSummaryModal()">
+          📖 Ringkasan Materi
+        </button>
+        <button class="btn btn-secondary btn-icon" id="soundToggleBtn" onclick="toggleSound()">
+          🔊 Suara: Aktif
+        </button>
+      </div>
+    </header>
+
+    <!-- SCREEN 1: MENU UTAMA -->
+    <main id="menuScreen" class="screen active">
+      <section class="hero-panel">
+        <div>
+          <div class="hero-tag">🧪 Biologi MA Kelas X • Kurikulum Merdeka</div>
+          <h2 class="hero-title">Jelajahi Dunia Mikroskopis &amp; Taklukkan Tantangan Bakteri!</h2>
+          <p class="hero-desc">
+            Uji pemahamanmu tentang <strong>struktur sel prokariotik</strong>, <strong>bentuk morfologi</strong>,
+            <strong>pewarnaan Gram</strong>, <strong>reproduksi paraseksual</strong>, hingga <strong>peranan bakteri</strong>
+            dalam kehidupan sehari-hari melalui 3 level laboratorium interaktif.
+          </p>
+          <div class="hero-cta">
+            <button class="btn btn-primary" onclick="startMode('adventure')">
+              🚀 Mulai Petualangan Penuh (3 Level)
+            </button>
+            <button class="btn btn-amber" onclick="openSummaryModal()">
+              📘 Pelajari Ringkasan Materi
+            </button>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <!-- Hero Custom SVG Bacterium -->
+          <svg viewBox="0 0 260 220" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="heroBody" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#34d399"/>
+                <stop offset="100%" stop-color="#0f766e"/>
+              </linearGradient>
+              <linearGradient id="heroOuter" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#a7f3d0" stop-opacity="0.45"/>
+                <stop offset="100%" stop-color="#14b8a6" stop-opacity="0.25"/>
+              </linearGradient>
+            </defs>
+            <!-- Flagela -->
+            <path d="M52 108 C 25 90, 22 135, 6 118" stroke="#5eead4" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <path d="M56 122 C 30 142, 26 165, 10 155" stroke="#2dd4bf" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <!-- Capsule -->
+            <rect x="48" y="64" width="164" height="92" rx="46" fill="url(#heroOuter)" stroke="#6ee7b7" stroke-width="2" stroke-dasharray="6 4"/>
+            <!-- Pili -->
+            <g stroke="#99f6e4" stroke-width="3" stroke-linecap="round">
+              <line x1="90" y1="64" x2="86" y2="48"/>
+              <line x1="125" y1="60" x2="125" y2="43"/>
+              <line x1="160" y1="64" x2="164" y2="48"/>
+              <line x1="100" y1="156" x2="96" y2="172"/>
+              <line x1="145" y1="158" x2="149" y2="174"/>
+              <line x1="210" y1="100" x2="228" y2="95"/>
+              <line x1="212" y1="122" x2="229" y2="128"/>
+            </g>
+            <!-- Main Cell -->
+            <rect x="58" y="74" width="144" height="72" rx="36" fill="url(#heroBody)" stroke="#d1fae5" stroke-width="3"/>
+            <!-- Nucleoid DNA -->
+            <path d="M88 110 C 98 90, 114 130, 126 105 C 138 82, 148 132, 164 108" stroke="#fef08a" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+            <!-- Plasmid -->
+            <circle cx="176" cy="96" r="8" fill="none" stroke="#c084fc" stroke-width="3.5"/>
+            <!-- Ribosomes -->
+            <circle cx="96" cy="126" r="3.5" fill="#ecfeff"/>
+            <circle cx="118" cy="89" r="3" fill="#ecfeff"/>
+            <circle cx="144" cy="128" r="3.5" fill="#ecfeff"/>
+            <circle cx="160" cy="88" r="2.8" fill="#ecfeff"/>
+            <circle cx="182" cy="122" r="3" fill="#ecfeff"/>
+          </svg>
+        </div>
+      </section>
+
+      <div class="section-heading">🔬 Pilih Mode atau Level Permainan</div>
+      <section class="levels-grid">
+        <article class="level-card" onclick="startMode('level1')">
+          <div>
+            <span class="level-badge">Level 1 • 6 Soal</span>
+            <h3>Detektif Morfologi &amp; Struktur</h3>
+            <p>Identifikasi bentuk bakteri (Kokus, Basil, Spirilum, Vibrio, Streptokokus, Stafilokokus) serta bagian sel seperti flagela, plasmid, kapsul, dan dinding peptidoglikan.</p>
+          </div>
+          <button class="btn btn-primary" style="width:100%;">Mainkan Level 1</button>
+        </article>
+
+        <article class="level-card l2" onclick="startMode('level2')">
+          <div>
+            <span class="level-badge">Level 2 • 6 Soal</span>
+            <h3>Klasifikasi Gram &amp; Reproduksi</h3>
+            <p>Bedakan ciri bakteri Gram-positif vs Gram-negatif, serta mekanisme reproduksi pembelahan biner, transformasi, transduksi, dan konjugasi.</p>
+          </div>
+          <button class="btn btn-secondary" style="width:100%; border-color: rgba(192,132,252,0.5);">Mainkan Level 2</button>
+        </article>
+
+        <article class="level-card l3" onclick="startMode('level3')">
+          <div>
+            <span class="level-badge">Level 3 • Sortir Cepat</span>
+            <h3>Pahlawan vs Patogen</h3>
+            <p>Pilah spesimen bakteri yang muncul di lab! Pisahkan bakteri <strong>Menguntungkan</strong> (<em>Lactobacillus</em>, <em>Rhizobium</em>, dll.) dari <strong>Patogen</strong> berbahaya.</p>
+          </div>
+          <button class="btn btn-secondary" style="width:100%; border-color: rgba(251,191,36,0.5);">Mainkan Level 3</button>
+        </article>
+      </section>
+    </main>
+
+    <!-- SCREEN 2: QUIZ (LEVEL 1 & 2) -->
+    <section id="quizScreen" class="screen">
+      <div class="hud">
+        <div class="hud-group">
+          <button class="btn btn-secondary btn-icon" onclick="goHome()">← Menu</button>
+          <div class="hud-item">
+            <span class="hud-label">Skor</span>
+            <span id="hudScore" style="color: var(--emerald-light); font-size:1.05rem;">0</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">Nyawa</span>
+            <div class="hearts" id="hudHearts">❤️❤️❤️</div>
+          </div>
+          <div id="hudCombo" class="combo-pill" style="display:none;">🔥 0x Combo</div>
+        </div>
+        <div class="hud-group">
+          <div class="hud-item">
+            <span id="hudLevelTitle" class="q-tag">Level 1</span>
+          </div>
+          <div class="timer-pill" id="hudTimer">⏱️ 25d</div>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-fill" id="progressBar"></div>
+      </div>
+
+      <div class="game-panel">
+        <div class="q-meta">
+          <span class="q-tag" id="questionCategory">Morfologi Bakteri</span>
+          <span class="hud-label" id="questionCounter">Soal 1 dari 6</span>
+        </div>
+
+        <div class="q-body">
+          <div class="visual-stage" id="questionVisual">
+            <!-- SVG rendered dynamically -->
+          </div>
+          <div>
+            <h2 class="question-text" id="questionText">Memuat pertanyaan...</h2>
+            <div class="options-grid" id="optionsGrid"></div>
+          </div>
+        </div>
+
+        <div class="feedback-box" id="feedbackBox">
+          <div class="feedback-content">
+            <div class="feedback-title" id="feedbackTitle"></div>
+            <div id="feedbackDesc"></div>
+          </div>
+          <button class="btn btn-primary" id="nextQuestionBtn" onclick="nextQuestion()">Lanjut →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: LEVEL 3 (SORTIR PAHLAWAN VS PATOGEN) -->
+    <section id="arenaScreen" class="screen">
+      <div class="hud">
+        <div class="hud-group">
+          <button class="btn btn-secondary btn-icon" onclick="goHome()">← Menu</button>
+          <div class="hud-item">
+            <span class="hud-label">Skor</span>
+            <span id="arenaScore" style="color: var(--emerald-light); font-size:1.05rem;">0</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">Nyawa</span>
+            <div class="hearts" id="arenaHearts">❤️❤️❤️</div>
+          </div>
+          <div id="arenaCombo" class="combo-pill" style="display:none;">🔥 0x Combo</div>
+        </div>
+        <div class="hud-group">
+          <span class="q-tag" style="background:rgba(245,158,11,0.18); color:#fcd34d; border-color:rgba(251,191,36,0.4);">
+            Level 3: Pahlawan vs Patogen
+          </span>
+          <div class="timer-pill" id="arenaTimer">⏱️ 60d</div>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-fill" id="arenaProgress"></div>
+      </div>
+
+      <div class="arena-panel">
+        <div class="arena-instructions">
+          <span>🧪 <strong>Misi Sortir Cepat:</strong> Klik <strong>Menguntungkan</strong> untuk bakteri bermanfaat, atau <strong>Patogen</strong> untuk bakteri penyebab penyakit!</span>
+          <span id="arenaCounter" class="pill-badge">0 / 9 Tersortir</span>
+        </div>
+
+        <div class="arena-grid" id="arenaGrid"></div>
+
+        <div class="feedback-box" id="arenaFeedback">
+          <div class="feedback-content">
+            <div class="feedback-title" id="arenaFeedbackTitle"></div>
+            <div id="arenaFeedbackDesc"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: HASIL AKHIR -->
+    <section id="resultScreen" class="screen">
+      <div class="result-card">
+        <div class="result-trophy" id="resultTrophy">🏆</div>
+        <div class="result-rank" id="resultRank">Profesor Mikrobiologi</div>
+        <h2 class="result-title" id="resultTitle">Misi Laboratorium Selesai!</h2>
+        <p class="result-subtitle" id="resultSubtitle">Luar biasa! Kamu berhasil menyelesaikan tantangan materi bakteri.</p>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-val" id="resScore">0</div>
+            <div class="stat-lbl">Total Skor</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="resAccuracy">0%</div>
+            <div class="stat-lbl">Akurasi</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="resBest">0</div>
+            <div class="stat-lbl">Skor Terbaik</div>
+          </div>
+        </div>
+
+        <div class="hero-cta" style="justify-content: center;">
+          <button class="btn btn-primary" onclick="replayLastMode()">🔄 Main Lagi</button>
+          <button class="btn btn-secondary" onclick="goHome()">🏠 Kembali ke Menu</button>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Bakteri Quest • Media Belajar Biologi Interaktif MA Kelas X • Dibangun dengan HTML, CSS &amp; JavaScript Mandiri
+    </footer>
+  </div>
+
+  <!-- MODAL: RINGKASAN MATERI -->
+  <div class="modal-overlay" id="summaryModal" onclick="handleModalBackdrop(event)">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2>📖 Ringkasan Materi Bakteri (MA Kelas X)</h2>
+        <button class="btn btn-secondary btn-icon" onclick="closeSummaryModal()">✕ Tutup</button>
+      </div>
+      <div class="modal-tabs">
+        <button class="tab-btn active" onclick="switchSummaryTab('morfologi', this)">Bentuk &amp; Struktur</button>
+        <button class="tab-btn" onclick="switchSummaryTab('gram', this)">Gram &amp; Reproduksi</button>
+        <button class="tab-btn" onclick="switchSummaryTab('peranan', this)">Peranan Bakteri</button>
+      </div>
+      <div class="modal-body" id="summaryContent"></div>
+    </div>
+  </div>
+
+  <script>
+    // =====================================================
+    // 1. AUDIO MANAGER (Web Audio API - No External Files)
+    // =====================================================
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, duration, type = 'sine', volume = 0.08, delay = 0) {
+      if (!soundEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+      gain.gain.setValueAtTime(volume, ctx.currentTime + delay);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(ctx.currentTime + delay);
+      osc.stop(ctx.currentTime + delay + duration);
+    }
+
+    function sfxCorrect() {
+      playTone(523.25, 0.12, 'triangle', 0.1, 0);
+      playTone(659.25, 0.16, 'triangle', 0.1, 0.08);
+      playTone(783.99, 0.22, 'triangle', 0.09, 0.16);
+    }
+
+    function sfxWrong() {
+      playTone(220, 0.18, 'sawtooth', 0.06, 0);
+      playTone(174.61, 0.26, 'sawtooth', 0.06, 0.12);
+    }
+
+    function sfxClick() {
+      playTone(440, 0.06, 'sine', 0.05, 0);
+    }
+
+    function sfxVictory() {
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+        playTone(f, 0.24, 'triangle', 0.09, i * 0.11);
+      });
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('soundToggleBtn').textContent = soundEnabled ? '🔊 Suara: Aktif' : '🔇 Suara: Bisukan';
+      if (soundEnabled) sfxClick();
+    }
+
+    // =====================================================
+    // 2. ILUSTRASI SVG BAKTERI BUATAN SENDIRI
+    // =====================================================
+    const SVG_BANK = {
+      streptococcus: `
+        <svg viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg">
+          <g fill="#34d399" stroke="#ecfdf5" stroke-width="3">
+            <circle cx="42" cy="80" r="22"/>
+            <circle cx="80" cy="80" r="22"/>
+            <circle cx="118" cy="80" r="22"/>
+            <circle cx="156" cy="80" r="22"/>
+            <circle cx="194" cy="80" r="22"/>
+          </g>
+          <g fill="#d1fae5" opacity="0.55">
+            <circle cx="36" cy="73" r="5"/><circle cx="74" cy="73" r="5"/>
+            <circle cx="112" cy="73" r="5"/><circle cx="150" cy="73" r="5"/><circle cx="188" cy="73" r="5"/>
+          </g>
+        </svg>`,
+      staphylococcus: `
+        <svg viewBox="0 0 240 170" xmlns="http://www.w3.org/2000/svg">
+          <g fill="#2dd4bf" stroke="#f0fdfa" stroke-width="3">
+            <circle cx="120" cy="48" r="20"/>
+            <circle cx="98" cy="76" r="20"/>
+            <circle cx="142" cy="76" r="20"/>
+            <circle cx="82" cy="108" r="20"/>
+            <circle cx="120" cy="108" r="20"/>
+            <circle cx="158" cy="108" r="20"/>
+            <circle cx="102" cy="134" r="18"/>
+            <circle cx="138" cy="134" r="18"/>
+          </g>
+        </svg>`,
+      vibrio: `
+        <svg viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg">
+          <path d="M168 62 C 198 42, 210 68, 228 48" stroke="#5eead4" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <path d="M68 106 C 88 128, 134 118, 168 62 C 148 48, 108 62, 74 88 C 60 98, 56 96, 68 106 Z" fill="#10b981" stroke="#d1fae5" stroke-width="3"/>
+          <circle cx="118" cy="88" r="6" fill="#fef08a" opacity="0.8"/>
+          <circle cx="142" cy="76" r="4" fill="#ecfeff"/>
+        </svg>`,
+      spirillum: `
+        <svg viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg">
+          <path d="M36 82 C 56 36, 86 36, 102 82 C 118 128, 148 128, 166 82 C 180 46, 198 46, 210 82" stroke="#14b8a6" stroke-width="18" fill="none" stroke-linecap="round"/>
+          <path d="M36 82 C 56 36, 86 36, 102 82 C 118 128, 148 128, 166 82 C 180 46, 198 46, 210 82" stroke="#99f6e4" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="6 8"/>
+          <path d="M32 82 C 18 70, 14 96, 6 82" stroke="#5eead4" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        </svg>`,
+      structure_plasmid: `
+        <svg viewBox="0 0 250 170" xmlns="http://www.w3.org/2000/svg">
+          <rect x="44" y="42" width="162" height="86" rx="43" fill="#0f766e" stroke="#6ee7b7" stroke-width="4"/>
+          <path d="M74 86 C 88 64, 106 108, 122 82 C 138 58, 152 108, 168 84" stroke="#94a3b8" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.65"/>
+          <circle cx="178" cy="70" r="16" fill="none" stroke="#c084fc" stroke-width="6"/>
+          <circle cx="178" cy="70" r="24" fill="none" stroke="#fde047" stroke-width="2" stroke-dasharray="5 4"/>
+          <text x="178" y="114" fill="#fde047" font-size="13" font-weight="bold" text-anchor="middle">?</text>
+        </svg>`,
+      structure_flagella: `
+        <svg viewBox="0 0 250 170" xmlns="http://www.w3.org/2000/svg">
+          <path d="M62 85 C 36 58, 28 112, 8 82" stroke="#fde047" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <path d="M64 98 C 38 122, 30 142, 10 130" stroke="#fde047" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <rect x="64" y="48" width="152" height="76" rx="38" fill="#10b981" stroke="#d1fae5" stroke-width="4"/>
+          <text x="34" y="54" fill="#fde047" font-size="16" font-weight="bold">?</text>
+        </svg>`,
+      gram_positive: `
+        <svg viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg">
+          <rect x="40" y="34" width="160" height="24" rx="6" fill="#9333ea" stroke="#e9d5ff" stroke-width="2"/>
+          <rect x="40" y="64" width="160" height="24" rx="6" fill="#7e22ce" stroke="#e9d5ff" stroke-width="2"/>
+          <rect x="40" y="102" width="160" height="14" rx="5" fill="#fbbf24"/>
+          <text x="120" y="138" fill="#d8b4fe" font-size="13" font-weight="bold" text-anchor="middle">Peptidoglikan Sangat Tebal (Ungu)</text>
+        </svg>`,
+      gram_negative: `
+        <svg viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg">
+          <rect x="40" y="32" width="160" height="14" rx="5" fill="#f43f5e" stroke="#fecdd3" stroke-width="1.5"/>
+          <rect x="40" y="56" width="160" height="10" rx="4" fill="#a855f7"/>
+          <rect x="40" y="76" width="160" height="14" rx="5" fill="#fbbf24"/>
+          <text x="120" y="114" fill="#fda4af" font-size="12" font-weight="bold" text-anchor="middle">Membran Luar + Peptidoglikan Tipis</text>
+          <text x="120" y="132" fill="#fda4af" font-size="12" font-weight="bold" text-anchor="middle">(Berwarna Merah Muda / Pink)</text>
+        </svg>`,
+      conjugation: `
+        <svg viewBox="0 0 250 160" xmlns="http://www.w3.org/2000/svg">
+          <rect x="18" y="48" width="84" height="62" rx="31" fill="#10b981" stroke="#d1fae5" stroke-width="3"/>
+          <rect x="148" y="48" width="84" height="62" rx="31" fill="#14b8a6" stroke="#d1fae5" stroke-width="3"/>
+          <rect x="98" y="70" width="54" height="18" rx="4" fill="#fde047"/>
+          <circle cx="58" cy="79" r="10" fill="none" stroke="#c084fc" stroke-width="4"/>
+          <path d="M84 79 L164 79" stroke="#0f172a" stroke-width="2" stroke-dasharray="4 4"/>
+          <text x="125" y="138" fill="#fef08a" font-size="12" font-weight="bold" text-anchor="middle">Jembatan Pilus Seks</text>
+        </svg>`,
+      transduction: `
+        <svg viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="120,24 142,38 142,64 120,78 98,64 98,38" fill="#a855f7" stroke="#f3e8ff" stroke-width="2.5"/>
+          <line x1="120" y1="78" x2="120" y2="104" stroke="#e9d5ff" stroke-width="5"/>
+          <path d="M120 104 L98 118 M120 104 L142 118 M120 104 L106 122 M120 104 L134 122" stroke="#e9d5ff" stroke-width="2.5" stroke-linecap="round"/>
+          <rect x="60" y="118" width="120" height="28" rx="14" fill="#0f766e" stroke="#6ee7b7" stroke-width="2.5"/>
+          <text x="120" y="18" fill="#d8b4fe" font-size="12" font-weight="bold" text-anchor="middle">Bakteriofag (Virus)</text>
+        </svg>`,
+      binary_fission: `
+        <svg viewBox="0 0 250 160" xmlns="http://www.w3.org/2000/svg">
+          <rect x="34" y="54" width="76" height="52" rx="26" fill="#10b981" stroke="#d1fae5" stroke-width="3"/>
+          <rect x="140" y="54" width="76" height="52" rx="26" fill="#10b981" stroke="#d1fae5" stroke-width="3"/>
+          <text x="125" y="86" fill="#fde047" font-size="22" font-weight="bold" text-anchor="middle">→</text>
+          <text x="125" y="136" fill="#a7f3d0" font-size="12" font-weight="bold" text-anchor="middle">1 Sel Membelah Jadi 2 Sel Identik</text>
+        </svg>`,
+      mini_good: `
+        <svg viewBox="0 0 120 80" width="90" height="60" xmlns="http://www.w3.org/2000/svg">
+          <rect x="18" y="18" width="84" height="44" rx="22" fill="#10b981" stroke="#d1fae5" stroke-width="3"/>
+          <circle cx="44" cy="40" r="5" fill="#fef08a"/><circle cx="76" cy="40" r="4" fill="#ecfeff"/>
+        </svg>`,
+      mini_round: `
+        <svg viewBox="0 0 120 80" width="90" height="60" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="42" cy="40" r="18" fill="#14b8a6" stroke="#d1fae5" stroke-width="3"/>
+          <circle cx="76" cy="40" r="18" fill="#0d9488" stroke="#d1fae5" stroke-width="3"/>
+        </svg>`,
+      mini_spiral: `
+        <svg viewBox="0 0 120 80" width="90" height="60" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18 44 C 32 16, 48 16, 60 44 C 72 72, 88 72, 102 44" stroke="#22d3ee" stroke-width="11" fill="none" stroke-linecap="round"/>
+        </svg>`
+    };
+
+    // =====================================================
+    // 3. BANK SOAL LEVEL 1, LEVEL 2, DAN LEVEL 3
+    // =====================================================
+    const LEVEL_1_QUESTIONS = [
+      {
+        category: "Morfologi Bakteri",
+        visual: SVG_BANK.streptococcus,
+        caption: "Susunan sel bulat membentuk rantai",
+        question: "Perhatikan ilustrasi bakteri berbentuk bulat (kokus) yang tersusun berderet seperti rantai. Bentuk bakteri ini disebut...",
+        options: ["Streptokokus", "Stafilokokus", "Diplokokus", "Sarsina"],
+        correct: 0,
+        explanation: "Streptokokus adalah bakteri berbentuk bulat (kokus) yang berkoloni memanjang menyerupai rantai, contohnya Streptococcus pyogenes."
+      },
+      {
+        category: "Morfologi Bakteri",
+        visual: SVG_BANK.staphylococcus,
+        caption: "Susunan sel bulat bergerombol",
+        question: "Bakteri kokus yang berkelompok tidak beraturan menyerupai buah anggur seperti pada gambar disebut...",
+        options: ["Streptobasil", "Stafilokokus", "Tetrakokus", "Vibrio"],
+        correct: 1,
+        explanation: "Stafilokokus berasal dari kata 'staphyle' (setangkai anggur). Contohnya adalah Staphylococcus aureus."
+      },
+      {
+        category: "Morfologi Bakteri",
+        visual: SVG_BANK.vibrio,
+        caption: "Bentuk melengkung seperti tanda koma",
+        question: "Bentuk bakteri yang melengkung menyerupai tanda koma (,) dengan flagela di ujungnya dinamakan...",
+        options: ["Basil", "Spirilum", "Vibrio", "Spiroseta"],
+        correct: 2,
+        explanation: "Vibrio adalah bakteri berbentuk batang melengkung seperti koma. Contoh terkenalnya adalah Vibrio cholerae penyebab kolera."
+      },
+      {
+        category: "Morfologi Bakteri",
+        visual: SVG_BANK.spirillum,
+        caption: "Bentuk gelombang/spiral kaku",
+        question: "Bakteri yang memiliki bentuk tubuh berlekuk-lekuk seperti gelombang spiral kaku disebut...",
+        options: ["Kokus", "Diplobasil", "Spirilum", "Streptokokus"],
+        correct: 2,
+        explanation: "Spirilum memiliki dinding sel yang kaku dan bentuk seperti spiral/gelombang."
+      },
+      {
+        category: "Struktur Sel Bakteri",
+        visual: SVG_BANK.structure_plasmid,
+        caption: "DNA sirkuler kecil di luar kromosom utama",
+        question: "Bagian sel bakteri yang ditunjukkan oleh lingkaran kecil (tanda tanya) dan sering digunakan dalam rekayasa genetika adalah...",
+        options: ["Ribosom", "Plasmid", "Mesosom", "Kapsul"],
+        correct: 1,
+        explanation: "Plasmid adalah DNA ekstra-kromosomal berbentuk cincin kecil yang dapat bereplikasi sendiri dan sering dipakai sebagai vektor rekayasa genetika."
+      },
+      {
+        category: "Struktur Sel Bakteri",
+        visual: SVG_BANK.structure_flagella,
+        caption: "Alat gerak menyerupai cambuk",
+        question: "Struktur berupa cambuk tipis yang berfungsi sebagai alat gerak utama pada bakteri adalah...",
+        options: ["Pilus (Fimbria)", "Kapsul", "Flagela", "Dinding Peptidoglikan"],
+        correct: 2,
+        explanation: "Flagela berfungsi sebagai alat gerak bakteri. Berbeda dengan pilus yang lebih pendek dan berfungsi untuk menempel atau konjugasi."
+      }
+    ];
+
+    const LEVEL_2_QUESTIONS = [
+      {
+        category: "Pewarnaan Gram",
+        visual: SVG_BANK.gram_positive,
+        caption: "Hasil pengamatan mikroskop berwarna ungu",
+        question: "Pada pewarnaan Gram, bakteri yang memiliki lapisan peptidoglikan tebal akan menahan zat warna kristal violet sehingga tampak berwarna ungu. Kelompok ini adalah...",
+        options: ["Gram-positif", "Gram-negatif", "Archaebacteria", "Sianobakteri"],
+        correct: 0,
+        explanation: "Bakteri Gram-positif memiliki peptidoglikan sangat tebal tanpa membran luar lipopolisakarida sehingga tetap berwarna ungu."
+      },
+      {
+        category: "Pewarnaan Gram",
+        visual: SVG_BANK.gram_negative,
+        caption: "Membran luar lipid + peptidoglikan tipis",
+        question: "Pernyataan yang paling TEPAT mengenai bakteri Gram-negatif adalah...",
+        options: [
+          "Menyerap warna ungu kristal violet dengan kuat",
+          "Lapisan peptidoglikan tipis dan berwarna merah muda",
+          "Tidak memiliki membran plasma sama sekali",
+          "Selalu bersifat menguntungkan bagi manusia"
+        ],
+        correct: 1,
+        explanation: "Gram-negatif memiliki peptidoglikan tipis dan lapisan membran luar sehingga menyerap zat warna safranin dan tampak merah muda (pink)."
+      },
+      {
+        category: "Reproduksi Paraseksual",
+        visual: SVG_BANK.conjugation,
+        caption: "Transfer DNA melalui jembatan pilus seks",
+        question: "Proses perpindahan materi genetik secara langsung dari satu sel bakteri ke sel bakteri lain melalui jembatan sitoplasma/pilus seks disebut...",
+        options: ["Transformasi", "Transduksi", "Konjugasi", "Fragmentasi"],
+        correct: 2,
+        explanation: "Konjugasi membutuhkan kontak langsung antar dua sel bakteri menggunakan pilus seks untuk mentransfer plasmid."
+      },
+      {
+        category: "Reproduksi Paraseksual",
+        visual: SVG_BANK.transduction,
+        caption: "Perantara virus bakteriofag",
+        question: "Pemindahan materi genetik dari satu bakteri ke bakteri lain dengan perantara virus (bakteriofag) dinamakan...",
+        options: ["Transduksi", "Konjugasi", "Transformasi", "Pembelahan Biner"],
+        correct: 0,
+        explanation: "Transduksi terjadi ketika bakteriofag secara tidak sengaja membawa potongan DNA dari bakteri inang sebelumnya ke bakteri baru."
+      },
+      {
+        category: "Reproduksi Aseksual",
+        visual: SVG_BANK.binary_fission,
+        caption: "Reproduksi cepat bakteri",
+        question: "Secara aseksual, bakteri berkembang biak dengan sangat cepat dalam kondisi optimal melalui mekanisme...",
+        options: ["Konjugasi", "Pembelahan biner", "Pembentukan spora seksual", "Budding (tunas)"],
+        correct: 1,
+        explanation: "Pembelahan biner adalah pembelahan satu sel induk menjadi dua sel anak yang identik secara genetik tanpa fase mitosis."
+      },
+      {
+        category: "Reproduksi Paraseksual",
+        visual: SVG_BANK.structure_plasmid,
+        caption: "Penyerapan DNA bebas dari lingkungan",
+        question: "Ketika bakteri menyerap potongan DNA bebas dari lingkungan sekitarnya tanpa perantara virus maupun kontak langsung, proses tersebut disebut...",
+        options: ["Transduksi", "Konjugasi", "Transformasi", "Endospora"],
+        correct: 2,
+        explanation: "Transformasi adalah pengambilan langsung fragmen DNA bebas di lingkungan oleh sel bakteri yang kompeten."
+      }
+    ];
+
+    const LEVEL_3_SPECIMENS = [
+      { name: "Lactobacillus bulgaricus", hint: "Berperan dalam fermentasi susu menjadi yoghurt.", type: "good", svg: SVG_BANK.mini_good, exp: "Menguntungkan: memfermentasi laktosa menjadi asam laktat untuk yoghurt." },
+      { name: "Mycobacterium tuberculosis", hint: "Menyerang organ paru-paru manusia.", type: "bad", svg: SVG_BANK.mini_good, exp: "Patogen: menyebabkan penyakit tuberkulosis (TBC)." },
+      { name: "Rhizobium leguminosarum", hint: "Bersimbiosis pada akar tanaman kacang-kacangan.", type: "good", svg: SVG_BANK.mini_good, exp: "Menguntungkan: mengikat nitrogen bebas (N2) untuk menyuburkan tanah." },
+      { name: "Vibrio cholerae", hint: "Menular melalui air yang terkontaminasi.", type: "bad", svg: SVG_BANK.mini_spiral, exp: "Patogen: menyebabkan penyakit kolera (diare akut)." },
+      { name: "Acetobacter xylinum", hint: "Digunakan dalam industri pangan berbahan air kelapa.", type: "good", svg: SVG_BANK.mini_good, exp: "Menguntungkan: menghasilkan nata de coco." },
+      { name: "Salmonella typhi", hint: "Menginfeksi saluran pencernaan dari makanan kotor.", type: "bad", svg: SVG_BANK.mini_good, exp: "Patogen: penyebab penyakit tifus (demam tifoid)." },
+      { name: "Escherichia coli (usus besar)", hint: "Flora normal di dalam usus besar manusia.", type: "good", svg: SVG_BANK.mini_good, exp: "Menguntungkan: membantu pembusukan sisa makanan dan sintesis vitamin K." },
+      { name: "Clostridium tetani", hint: "Masuk melalui luka dalam dan menghasilkan toksin saraf.", type: "bad", svg: SVG_BANK.mini_good, exp: "Patogen: menyebabkan penyakit tetanus (kejang otot)." },
+      { name: "Streptomyces griceus", hint: "Ditemukan di tanah dan penting di bidang farmasi.", type: "good", svg: SVG_BANK.mini_round, exp: "Menguntungkan: penghasil antibiotik streptomisin." }
+    ];
+
+    // =====================================================
+    // 4. STATE PERMAINAN
+    // =====================================================
+    const HIGH_SCORE_KEY = 'bakteri_quest_highscore_v1';
+    let state = {
+      mode: 'adventure', // 'adventure', 'level1', 'level2', 'level3'
+      lastMode: 'adventure',
+      score: 0,
+      lives: 3,
+      combo: 0,
+      correctCount: 0,
+      totalAnswered: 0,
+      currentQueue: [],
+      currentIndex: 0,
+      timerId: null,
+      timeLeft: 25,
+      answeredLock: false,
+      arenaResolved: 0
+    };
+
+    function getHighScore() {
+      return parseInt(localStorage.getItem(HIGH_SCORE_KEY) || '0', 10);
+    }
+
+    function setHighScore(val) {
+      const current = getHighScore();
+      if (val > current) {
+        localStorage.setItem(HIGH_SCORE_KEY, String(val));
+      }
+      document.getElementById('highScoreDisplay').textContent = getHighScore();
+    }
+
+    function stopTimer() {
+      if (state.timerId) {
+        clearInterval(state.timerId);
+        state.timerId = null;
+      }
+    }
+
+    function showScreen(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+
+    function goHome() {
+      sfxClick();
+      stopTimer();
+      showScreen('menuScreen');
+      setHighScore(getHighScore());
+    }
+
+    function startMode(mode) {
+      sfxClick();
+      stopTimer();
+      state.mode = mode;
+      state.lastMode = mode;
+      state.score = 0;
+      state.lives = 3;
+      state.combo = 0;
+      state.correctCount = 0;
+      state.totalAnswered = 0;
+      state.currentIndex = 0;
+      state.arenaResolved = 0;
+
+      if (mode === 'level1') {
+        state.currentQueue = [...LEVEL_1_QUESTIONS];
+        startQuizScreen('Level 1: Morfologi & Struktur');
+      } else if (mode === 'level2') {
+        state.currentQueue = [...LEVEL_2_QUESTIONS];
+        startQuizScreen('Level 2: Gram & Reproduksi');
+      } else if (mode === 'level3') {
+        startArenaScreen();
+      } else {
+        // Petualangan penuh: Level 1 + Level 2 lalu lanjut ke Level 3
+        state.currentQueue = [...LEVEL_1_QUESTIONS, ...LEVEL_2_QUESTIONS];
+        startQuizScreen('Petualangan: Level 1 & 2');
+      }
+    }
+
+    function replayLastMode() {
+      startMode(state.lastMode);
+    }
+
+    // =====================================================
+    // 5. LOGIKA LEVEL 1 & 2 (QUIZ INTERAKTIF)
+    // =====================================================
+    function updateHud() {
+      document.getElementById('hudScore').textContent = state.score;
+      const heartsEl = document.getElementById('hudHearts');
+      heartsEl.innerHTML = [0, 1, 2].map(i => `<span class="${i >= state.lives ? 'heart-lost' : ''}">❤️</span>`).join('');
+      const comboEl = document.getElementById('hudCombo');
+      if (state.combo >= 2) {
+        comboEl.style.display = 'inline-flex';
+        comboEl.textContent = `🔥 ${state.combo}x Combo`;
+      } else {
+        comboEl.style.display = 'none';
+      }
+    }
+
+    function startQuizScreen(title) {
+      document.getElementById('hudLevelTitle').textContent = title;
+      showScreen('quizScreen');
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      stopTimer();
+      state.answeredLock = false;
+      const q = state.currentQueue[state.currentIndex];
+      const total = state.currentQueue.length;
+
+      updateHud();
+      document.getElementById('questionCategory').textContent = q.category;
+      document.getElementById('questionCategory').className = q.category.includes('Gram') || q.category.includes('Reproduksi') ? 'q-tag gram' : 'q-tag';
+      document.getElementById('questionCounter').textContent = `Soal ${state.currentIndex + 1} dari ${total}`;
+      document.getElementById('progressBar').style.width = `${(state.currentIndex / total) * 100}%`;
+
+      document.getElementById('questionVisual').innerHTML = `${q.visual}<div class="visual-caption">${q.caption}</div>`;
+      document.getElementById('questionText').textContent = q.question;
+
+      const optionsGrid = document.getElementById('optionsGrid');
+      const keys = ['A', 'B', 'C', 'D'];
+      optionsGrid.innerHTML = q.options.map((opt, idx) => `
+        <button class="opt-btn" onclick="selectAnswer(${idx}, this)">
+          <span class="opt-key">${keys[idx]}</span>
+          <span>${opt}</span>
+        </button>
+      `).join('');
+
+      document.getElementById('feedbackBox').className = 'feedback-box';
+
+      // Start Timer (25 detik)
+      state.timeLeft = 25;
+      updateTimerUI('hudTimer', state.timeLeft);
+      state.timerId = setInterval(() => {
+        state.timeLeft--;
+        updateTimerUI('hudTimer', state.timeLeft);
+        if (state.timeLeft <= 0) {
+          stopTimer();
+          handleTimeout();
+        }
+      }, 1000);
+    }
+
+    function updateTimerUI(elId, seconds) {
+      const el = document.getElementById(elId);
+      el.textContent = `⏱️ ${seconds}d`;
+      if (seconds <= 7) el.classList.add('danger');
+      else el.classList.remove('danger');
+    }
+
+    function selectAnswer(idx, btnEl) {
+      if (state.answeredLock) return;
+      state.answeredLock = true;
+      stopTimer();
+
+      const q = state.currentQueue[state.currentIndex];
+      const allBtns = document.querySelectorAll('#optionsGrid .opt-btn');
+      allBtns.forEach(b => b.disabled = true);
+
+      state.totalAnswered++;
+      const fb = document.getElementById('feedbackBox');
+      const fbTitle = document.getElementById('feedbackTitle');
+      const fbDesc = document.getElementById('feedbackDesc');
+
+      if (idx === q.correct) {
+        sfxCorrect();
+        btnEl.classList.add('correct');
+        state.combo++;
+        state.correctCount++;
+        const bonus = state.combo >= 2 ? (state.combo - 1) * 5 : 0;
+        state.score += 20 + bonus;
+        fb.className = 'feedback-box show ok';
+        fbTitle.textContent = `✅ Tepat Sekali! (+${20 + bonus} poin)`;
+        fbDesc.textContent = q.explanation;
+      } else {
+        sfxWrong();
+        btnEl.classList.add('wrong');
+        allBtns[q.correct].classList.add('correct');
+        state.combo = 0;
+        state.lives--;
+        fb.className = 'feedback-box show bad';
+        fbTitle.textContent = '❌ Kurang Tepat!';
+        fbDesc.textContent = q.explanation;
+      }
+
+      updateHud();
+      const nextBtn = document.getElementById('nextQuestionBtn');
+      if (state.lives <= 0) {
+        nextBtn.textContent = 'Lihat Hasil →';
+      } else if (state.currentIndex === state.currentQueue.length - 1) {
+        nextBtn.textContent = state.mode === 'adventure' ? 'Lanjut ke Level 3 →' : 'Lihat Hasil →';
+      } else {
+        nextBtn.textContent = 'Soal Berikutnya →';
+      }
+    }
+
+    function handleTimeout() {
+      if (state.answeredLock) return;
+      state.answeredLock = true;
+      sfxWrong();
+      state.totalAnswered++;
+      state.combo = 0;
+      state.lives--;
+
+      const q = state.currentQueue[state.currentIndex];
+      const allBtns = document.querySelectorAll('#optionsGrid .opt-btn');
+      allBtns.forEach((b, i) => {
+        b.disabled = true;
+        if (i === q.correct) b.classList.add('correct');
+      });
+
+      const fb = document.getElementById('feedbackBox');
+      fb.className = 'feedback-box show bad';
+      document.getElementById('feedbackTitle').textContent = '⏰ Waktu Habis!';
+      document.getElementById('feedbackDesc').textContent = q.explanation;
+      document.getElementById('nextQuestionBtn').textContent = state.lives <= 0 ? 'Lihat Hasil →' : 'Lanjut →';
+      updateHud();
+    }
+
+    function nextQuestion() {
+      sfxClick();
+      if (state.lives <= 0) {
+        finishGame(false);
+        return;
+      }
+      state.currentIndex++;
+      if (state.currentIndex < state.currentQueue.length) {
+        renderQuestion();
+      } else if (state.mode === 'adventure') {
+        startArenaScreen();
+      } else {
+        finishGame(true);
+      }
+    }
+
+    // =====================================================
+    // 6. LOGIKA LEVEL 3 (PAHLAWAN VS PATOGEN)
+    // =====================================================
+    function updateArenaHud() {
+      document.getElementById('arenaScore').textContent = state.score;
+      const heartsEl = document.getElementById('arenaHearts');
+      heartsEl.innerHTML = [0, 1, 2].map(i => `<span class="${i >= state.lives ? 'heart-lost' : ''}">❤️</span>`).join('');
+      const comboEl = document.getElementById('arenaCombo');
+      if (state.combo >= 2) {
+        comboEl.style.display = 'inline-flex';
+        comboEl.textContent = `🔥 ${state.combo}x Combo`;
+      } else {
+        comboEl.style.display = 'none';
+      }
+      const total = LEVEL_3_SPECIMENS.length;
+      document.getElementById('arenaCounter').textContent = `${state.arenaResolved} / ${total} Tersortir`;
+      document.getElementById('arenaProgress').style.width = `${(state.arenaResolved / total) * 100}%`;
+    }
+
+    function startArenaScreen() {
+      stopTimer();
+      showScreen('arenaScreen');
+      state.arenaResolved = 0;
+      document.getElementById('arenaFeedback').className = 'feedback-box';
+
+      const grid = document.getElementById('arenaGrid');
+      const shuffled = [...LEVEL_3_SPECIMENS].sort(() => Math.random() - 0.5);
+      grid.innerHTML = shuffled.map((sp, i) => `
+        <div class="specimen-card" id="spCard-${i}">
+          ${sp.svg}
+          <div class="specimen-name">${sp.name}</div>
+          <div class="specimen-hint">${sp.hint}</div>
+          <div class="specimen-actions" id="spActions-${i}">
+            <button class="btn-sort-good" onclick="sortSpecimen(${i}, 'good', '${sp.type}', \`${sp.exp}\`)">✅ Menguntungkan</button>
+            <button class="btn-sort-bad" onclick="sortSpecimen(${i}, 'bad', '${sp.type}', \`${sp.exp}\`)">⚠️ Patogen</button>
+          </div>
+        </div>
+      `).join('');
+
+      updateArenaHud();
+      state.timeLeft = 65;
+      updateTimerUI('arenaTimer', state.timeLeft);
+      state.timerId = setInterval(() => {
+        state.timeLeft--;
+        updateTimerUI('arenaTimer', state.timeLeft);
+        if (state.timeLeft <= 0) {
+          stopTimer();
+          finishGame(false);
+        }
+      }, 1000);
+    }
+
+    function sortSpecimen(index, guess, actual, exp) {
+      const card = document.getElementById(`spCard-${index}`);
+      const actions = document.getElementById(`spActions-${index}`);
+      if (card.dataset.done === '1') return;
+      card.dataset.done = '1';
+
+      state.totalAnswered++;
+      state.arenaResolved++;
+
+      const fb = document.getElementById('arenaFeedback');
+      const fbTitle = document.getElementById('arenaFeedbackTitle');
+      const fbDesc = document.getElementById('arenaFeedbackDesc');
+
+      if (guess === actual) {
+        sfxCorrect();
+        state.correctCount++;
+        state.combo++;
+        const pts = 15 + (state.combo >= 2 ? 5 : 0);
+        state.score += pts;
+        card.classList.add('resolved-ok');
+        actions.innerHTML = `<div class="specimen-result-tag" style="grid-column:span 2; background:rgba(16,185,129,0.22); color:#a7f3d0;">✓ Benar (+${pts})</div>`;
+        fb.className = 'feedback-box show ok';
+        fbTitle.textContent = '✅ Sortir Tepat!';
+        fbDesc.textContent = exp;
+      } else {
+        sfxWrong();
+        state.combo = 0;
+        state.lives--;
+        card.classList.add('resolved-bad');
+        actions.innerHTML = `<div class="specimen-result-tag" style="grid-column:span 2; background:rgba(244,63,94,0.22); color:#fecdd3;">✕ Kurang Tepat</div>`;
+        fb.className = 'feedback-box show bad';
+        fbTitle.textContent = '❌ Salah Kategori!';
+        fbDesc.textContent = exp;
+      }
+
+      updateArenaHud();
+
+      if (state.lives <= 0) {
+        setTimeout(() => finishGame(false), 750);
+      } else if (state.arenaResolved === LEVEL_3_SPECIMENS.length) {
+        setTimeout(() => finishGame(true), 750);
+      }
+    }
+
+    // =====================================================
+    // 7. LAYAR HASIL AKHIR
+    // =====================================================
+    function finishGame(completed) {
+      stopTimer();
+      setHighScore(state.score);
+      if (completed) sfxVictory();
+
+      const accuracy = state.totalAnswered > 0 ? Math.round((state.correctCount / state.totalAnswered) * 100) : 0;
+      let rank = 'Peneliti Muda';
+      let trophy = '🔬';
+      if (accuracy >= 85 && completed) {
+        rank = 'Profesor Mikrobiologi';
+        trophy = '🏆';
+      } else if (accuracy >= 65) {
+        rank = 'Asisten Lab Hebat';
+        trophy = '🥇';
+      } else if (accuracy >= 40) {
+        rank = 'Praktikan Bersemangat';
+        trophy = '🧪';
+      }
+
+      document.getElementById('resultTrophy').textContent = trophy;
+      document.getElementById('resultRank').textContent = rank;
+      document.getElementById('resultTitle').textContent = completed ? 'Misi Laboratorium Selesai!' : 'Tantangan Berakhir';
+      document.getElementById('resultSubtitle').textContent = completed
+        ? 'Kerja bagus! Terus pelajari dunia mikroorganisme untuk menguasai Biologi MA Kelas X.'
+        : 'Jangan menyerah! Buka "Ringkasan Materi" untuk review singkat lalu coba lagi.';
+
+      document.getElementById('resScore').textContent = state.score;
+      document.getElementById('resAccuracy').textContent = `${accuracy}%`;
+      document.getElementById('resBest').textContent = getHighScore();
+
+      showScreen('resultScreen');
+    }
+
+    // =====================================================
+    // 8. MODAL RINGKASAN MATERI
+    // =====================================================
+    const SUMMARY_TABS = {
+      morfologi: `
+        <div class="summary-grid">
+          <div class="summary-card">
+            <h4>Bentuk Dasar Bakteri</h4>
+            <ul>
+              <li><strong>Kokus (Bulat):</strong> monokokus, diplokokus (2), streptokokus (rantai), stafilokokus (anggur).</li>
+              <li><strong>Basil (Batang):</strong> monobasil, diplobasil, streptobasil.</li>
+              <li><strong>Spiral:</strong> spirilum (kaku), vibrio (koma), spiroseta (lentur).</li>
+            </ul>
+          </div>
+          <div class="summary-card">
+            <h4>Struktur Sel Prokariotik</h4>
+            <ul>
+              <li><strong>Dinding sel:</strong> tersusun dari peptidoglikan.</li>
+              <li><strong>Kapsul:</strong> lapisan pelindung luar terhadap antibodi.</li>
+              <li><strong>Flagela:</strong> alat gerak berbentuk cambuk.</li>
+              <li><strong>Plasmid:</strong> DNA kecil berbentuk cincin di luar kromosom utama.</li>
+            </ul>
+          </div>
+        </div>`,
+      gram: `
+        <div class="summary-grid">
+          <div class="summary-card">
+            <h4>Pewarnaan Gram</h4>
+            <ul>
+              <li><strong>Gram-positif:</strong> peptidoglikan tebal, menahan warna kristal violet sehingga tampak <strong>ungu</strong>.</li>
+              <li><strong>Gram-negatif:</strong> peptidoglikan tipis + membran luar lipid, tampak <strong>merah muda (pink)</strong>.</li>
+            </ul>
+          </div>
+          <div class="summary-card">
+            <h4>Reproduksi Bakteri</h4>
+            <ul>
+              <li><strong>Aseksual:</strong> Pembelahan biner (1 sel membelah menjadi 2 sel identik).</li>
+              <li><strong>Transformasi:</strong> menyerap DNA bebas dari lingkungan.</li>
+              <li><strong>Transduksi:</strong> perpindahan DNA melalui virus (bakteriofag).</li>
+              <li><strong>Konjugasi:</strong> transfer plasmid melalui jembatan pilus seks.</li>
+            </ul>
+          </div>
+        </div>`,
+      peranan: `
+        <div class="summary-grid">
+          <div class="summary-card">
+            <h4>Bakteri Menguntungkan (Pahlawan)</h4>
+            <ul>
+              <li><em>Lactobacillus bulgaricus</em>: pembuatan yoghurt.</li>
+              <li><em>Acetobacter xylinum</em>: pembuatan nata de coco.</li>
+              <li><em>Rhizobium leguminosarum</em>: mengikat nitrogen di akar kacang.</li>
+              <li><em>Streptomyces griceus</em>: antibiotik streptomisin.</li>
+            </ul>
+          </div>
+          <div class="summary-card">
+            <h4>Bakteri Merugikan (Patogen)</h4>
+            <ul>
+              <li><em>Mycobacterium tuberculosis</em>: penyakit TBC.</li>
+              <li><em>Vibrio cholerae</em>: penyakit kolera.</li>
+              <li><em>Salmonella typhi</em>: penyakit tifus.</li>
+              <li><em>Clostridium tetani</em>: penyakit tetanus.</li>
+            </ul>
+          </div>
+        </div>`
+    };
+
+    function openSummaryModal() {
+      sfxClick();
+      document.getElementById('summaryContent').innerHTML = SUMMARY_TABS.morfologi;
+      document.getElementById('summaryModal').classList.add('open');
+    }
+
+    function closeSummaryModal() {
+      sfxClick();
+      document.getElementById('summaryModal').classList.remove('open');
+    }
+
+    function handleModalBackdrop(e) {
+      if (e.target.id === 'summaryModal') closeSummaryModal();
+    }
+
+    function switchSummaryTab(key, btn) {
+      sfxClick();
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('summaryContent').innerHTML = SUMMARY_TABS[key];
+    }
+
+    // =====================================================
+    // 9. INISIALISASI DEKORASI & SKOR TERTINGGI
+    // =====================================================
+    function initBubbles() {
+      const container = document.getElementById('bgBubbles');
+      for (let i = 0; i < 14; i++) {
+        const b = document.createElement('div');
+        b.className = 'bubble';
+        const size = 18 + Math.random() * 44;
+        b.style.width = `${size}px`;
+        b.style.height = `${size}px`;
+        b.style.left = `${Math.random() * 100}%`;
+        b.style.animationDuration = `${12 + Math.random() * 14}s`;
+        b.style.animationDelay = `${Math.random() * 8}s`;
+        container.appendChild(b);
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initBubbles();
+      setHighScore(getHighScore());
+    });
+  </script>
+</body>
+</html>
